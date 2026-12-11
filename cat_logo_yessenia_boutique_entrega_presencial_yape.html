@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yessenia Boutique | Catálogo Oficial — Entrega Presencial &amp; Yape</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            beauty: {
+              blush: '#FFF0F5',
+              blushDeep: '#FCE7F3',
+              roseSoft: '#FDF2F8',
+              rose: '#D81B60',
+              roseDark: '#B0134D',
+              berry: '#E11D74',
+              charcoal: '#1F1A24',
+              muted: '#6B6073',
+              border: '#F5D5E4',
+              yape: '#742284',
+              yapeLight: '#F3E5F7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       ESTILOS PERSONALIZADOS Y ANIMACIONES FLUIDAS
+       ========================================================= */
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #1F1A24;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* Cinta infinita (Marquee) */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Flotación suave para tarjetas del Hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSlow 6s ease-in-out 1.5s infinite;
+    }
+
+    /* Pulso para botón flotante de WhatsApp */
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .wa-pulse {
+      animation: waPulse 2.2s infinite;
+    }
+
+    /* Animación de entrada al hacer scroll (Reveal) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Zoom suave en tarjetas de producto */
+    .product-card:hover .product-img {
+      transform: scale(1.06);
+    }
+
+    /* Botones de redes sociales oficiales */
+    .social-btn {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .social-btn:hover {
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 8px 18px rgba(31, 26, 36, 0.16);
+    }
+
+    /* Ocultar scrollbar en pills móviles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Transición de barra superior rotativa */
+    .announcement-fade {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-beauty-charcoal antialiased selection:bg-beauty-blushDeep selection:text-beauty-rose">
+
+  <!-- =========================================================
+       1. BARRA SUPERIOR CON MENSAJES ROTATIVOS
+       ========================================================= -->
+  <div class="bg-gradient-to-r from-beauty-roseDark via-beauty-rose to-beauty-berry text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+    <div id="announcementText" class="announcement-fade max-w-4xl mx-auto truncate">
+      📍 Entrega 100% presencial en Perú • Coordina tu punto de encuentro por WhatsApp
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. HEADER STICKY GLASSMORPHISM + REDES SOCIALES OFICIALES
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-beauty-border/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-beauty-rose to-beauty-berry text-white flex items-center justify-center font-serif font-bold text-lg sm:text-xl shadow-md shadow-beauty-rose/25 group-hover:scale-105 transition-transform">
+          Y
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif text-lg sm:text-xl font-bold text-beauty-charcoal block tracking-tight">Yessenia Boutique</span>
+          <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-beauty-rose block">Perú • Presencial &amp; Yape</span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-beauty-muted">
+        <a href="#inicio" class="hover:text-beauty-rose transition-colors">Inicio</a>
+        <a href="#catalogo" class="hover:text-beauty-rose transition-colors">Catálogo</a>
+        <a href="#catalogo" onclick="goToRopa(event)" class="text-beauty-rose hover:text-beauty-roseDark transition-colors flex items-center gap-1">
+          <span>Ropa</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-beauty-blushDeep text-beauty-rose font-bold">Nuevo</span>
+        </a>
+        <a href="#beneficios" class="hover:text-beauty-rose transition-colors">Beneficios</a>
+      </nav>
+
+      <!-- Acciones: Redes Sociales (Móvil y Desktop) + Mi Lista -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 3 Íconos Oficiales a todo color -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Facebook -->
+          <button
+            type="button"
+            onclick="openSocial('facebook')"
+            aria-label="Facebook de Yessenia Boutique"
+            title="Facebook"
+            class="social-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-white cursor-pointer"
+            style="background: linear-gradient(135deg, #1877F2 0%, #0C5DC7 100%);"
+          >
+            <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.5V21h3z"/>
+            </svg>
+          </button>
+
+          <!-- Instagram -->
+          <button
+            type="button"
+            onclick="openSocial('instagram')"
+            aria-label="Instagram de Yessenia Boutique"
+            title="Instagram"
+            class="social-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-white cursor-pointer"
+            style="background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%);"
+          >
+            <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </button>
+
+          <!-- TikTok -->
+          <button
+            type="button"
+            onclick="openSocial('tiktok')"
+            aria-label="TikTok de Yessenia Boutique"
+            title="TikTok"
+            class="social-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black flex items-center justify-center cursor-pointer"
+          >
+            <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#25F4EE" d="M15.8 5.2c-.9-.9-1.4-2.1-1.5-3.2h-2.6v12.1c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5 1.1-2.5 2.5-2.5c.3 0 .6.1.9.2V9.1c-.3 0-.6-.1-.9-.1-2.9 0-5.2 2.3-5.2 5.2s2.3 5.2 5.2 5.2 5.2-2.3 5.2-5.2V8.1c1 .7 2.2 1.2 3.5 1.2V6.7c-.8 0-1.5-.3-2.1-.8v-.7z" transform="translate(-0.7,-0.5)"/>
+              <path fill="#FE2C55" d="M15.8 5.2c-.9-.9-1.4-2.1-1.5-3.2h-2.6v12.1c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5 1.1-2.5 2.5-2.5c.3 0 .6.1.9.2V9.1c-.3 0-.6-.1-.9-.1-2.9 0-5.2 2.3-5.2 5.2s2.3 5.2 5.2 5.2 5.2-2.3 5.2-5.2V8.1c1 .7 2.2 1.2 3.5 1.2V6.7c-.8 0-1.5-.3-2.1-.8v-.7z" transform="translate(0.7,0.5)"/>
+              <path fill="#FFFFFF" d="M15.8 5.2c-.9-.9-1.4-2.1-1.5-3.2h-2.6v12.1c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5 1.1-2.5 2.5-2.5c.3 0 .6.1.9.2V9.1c-.3 0-.6-.1-.9-.1-2.9 0-5.2 2.3-5.2 5.2s2.3 5.2 5.2 5.2 5.2-2.3 5.2-5.2V8.1c1 .7 2.2 1.2 3.5 1.2V6.7c-.8 0-1.5-.3-2.1-.8v-.7z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Botón Mi Lista -->
+        <button
+          type="button"
+          onclick="toggleCartDrawer(true)"
+          class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-beauty-blush hover:bg-beauty-blushDeep border border-beauty-border text-beauty-charcoal text-xs sm:text-sm font-bold transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-beauty-rose" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Mi Lista</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-beauty-rose text-white text-[11px] font-extrabold">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. HERO BANNER LUMINOSO CON TARJETAS FLOTANTES
+       ========================================================= -->
+  <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-beauty-blush via-beauty-roseSoft to-white pt-10 pb-14 sm:pt-16 sm:pb-20">
+    <!-- Destellos decorativos -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-beauty-blushDeep/70 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-72 h-72 rounded-full bg-pink-200/40 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Columna izquierda: Texto -->
+      <div class="lg:col-span-7 text-center lg:text-left reveal">
+        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-5">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-beauty-border text-beauty-rose text-xs font-bold shadow-xs">
+            ✨ Ofertas Reales L'Bel, Ésika &amp; Cyzone
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-beauty-yapeLight text-beauty-yape text-xs font-bold">
+            💜 Pago fácil con Yape
+          </span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-beauty-charcoal leading-[1.12] mb-5">
+          Tu belleza favorita con <span class="text-transparent bg-clip-text bg-gradient-to-r from-beauty-rose to-beauty-berry italic">precios de oferta</span> hoy
+        </h1>
+
+        <p class="text-sm sm:text-base text-beauty-muted max-w-xl mx-auto lg:mx-0 leading-relaxed mb-7">
+          Elige tus perfumes, skincare, maquillaje, cuidado corporal, accesorios y nuestra nueva sección de ropa. Reserva directo por WhatsApp con <strong>entrega 100% presencial en Perú</strong> y paga al instante con <strong>Yape</strong>.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+          <a
+            href="#catalogo"
+            class="px-7 py-3.5 rounded-full bg-gradient-to-r from-beauty-rose to-beauty-berry hover:from-beauty-roseDark hover:to-beauty-rose text-white text-sm font-bold shadow-lg shadow-beauty-rose/25 transition-all hover:-translate-y-0.5"
+          >
+            Explorar Catálogo (35)
+          </a>
+          <button
+            type="button"
+            onclick="openGeneralWhatsApp()"
+            class="px-6 py-3.5 rounded-full bg-white hover:bg-beauty-blush border border-beauty-border text-beauty-charcoal text-sm font-bold shadow-xs transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            Consultar por WhatsApp
+          </button>
+        </div>
+
+        <!-- Mini indicadores -->
+        <div class="mt-8 pt-6 border-t border-beauty-border/70 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs font-semibold text-beauty-muted">
+          <div class="flex items-center gap-2">
+            <span class="text-beauty-rose text-base">📍</span> Solo entrega presencial
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-beauty-yape text-base">💜</span> Aceptamos Yape (S/)
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-beauty-rose text-base">🛍️</span> Productos 100% originales
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Composición visual con tarjetas flotantes -->
+      <div class="lg:col-span-5 relative flex justify-center reveal">
+        <div class="relative w-full max-w-md">
+          <div class="rounded-[2rem] overflow-hidden border-4 border-white shadow-2xl shadow-beauty-rose/15 aspect-[4/4.5] bg-beauty-blush">
+            <img
+              src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85"
+              alt="Productos de Yessenia Boutique"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/700x800/FFF0F5/D81B60?text=Yessenia+Boutique'"
+            />
+          </div>
+
+          <!-- Tarjeta flotante 1: Yape -->
+          <div class="animate-float absolute -top-4 -left-3 sm:-left-6 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-xl border border-beauty-border flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-beauty-yape text-white flex items-center justify-center font-extrabold text-sm">
+              Yape
+            </div>
+            <div class="text-left leading-tight">
+              <p class="text-xs font-bold text-beauty-charcoal">Pago rápido</p>
+              <p class="text-[11px] text-beauty-muted">Precios en Soles (S/)</p>
+            </div>
+          </div>
+
+          <!-- Tarjeta flotante 2: Entrega Presencial -->
+          <div class="animate-float-delayed absolute -bottom-4 -right-2 sm:-right-5 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-xl border border-beauty-border flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-beauty-blushDeep text-beauty-rose flex items-center justify-center text-lg">
+              📍
+            </div>
+            <div class="text-left leading-tight">
+              <p class="text-xs font-bold text-beauty-charcoal">Entrega Presencial</p>
+              <p class="text-[11px] text-beauty-muted">Sin envíos • Trato directo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CINTA INFINITA (MARQUEE) DE MARCAS Y MODALIDAD
+       ========================================================= -->
+  <section class="bg-beauty-charcoal text-white py-3.5 overflow-hidden border-y border-beauty-charcoal">
+    <div class="animate-marquee items-center gap-8 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
+      <span>L'BEL</span><span class="text-beauty-berry">•</span>
+      <span>ÉSIKA</span><span class="text-beauty-berry">•</span>
+      <span>CYZONE</span><span class="text-beauty-berry">•</span>
+      <span>SKINCARE</span><span class="text-beauty-berry">•</span>
+      <span>PERFUMERÍA</span><span class="text-beauty-berry">•</span>
+      <span>ACCESORIOS</span><span class="text-beauty-berry">•</span>
+      <span>MODA &amp; ROPA</span><span class="text-beauty-berry">•</span>
+      <span>PAGO CON YAPE</span><span class="text-beauty-berry">•</span>
+      <span>ENTREGA PRESENCIAL</span><span class="text-beauty-berry">•</span>
+      <!-- Duplicado para bucle infinito fluido -->
+      <span>L'BEL</span><span class="text-beauty-berry">•</span>
+      <span>ÉSIKA</span><span class="text-beauty-berry">•</span>
+      <span>CYZONE</span><span class="text-beauty-berry">•</span>
+      <span>SKINCARE</span><span class="text-beauty-berry">•</span>
+      <span>PERFUMERÍA</span><span class="text-beauty-berry">•</span>
+      <span>ACCESORIOS</span><span class="text-beauty-berry">•</span>
+      <span>MODA &amp; ROPA</span><span class="text-beauty-berry">•</span>
+      <span>PAGO CON YAPE</span><span class="text-beauty-berry">•</span>
+      <span>ENTREGA PRESENCIAL</span><span class="text-beauty-berry">•</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. SECCIÓN CATÁLOGO INTERACTIVO
+       ========================================================= -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <!-- Título de sección -->
+    <div class="text-center max-w-2xl mx-auto mb-9 reveal">
+      <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-beauty-rose">Nuestro Catálogo</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-beauty-charcoal mt-2 mb-3">
+        Ofertas reales disponibles hoy
+      </h2>
+      <p class="text-sm text-beauty-muted">
+        Haz clic en la foto o el título de cualquier producto para ver el detalle completo, agrégalo a tu lista o pídelo directamente por WhatsApp.
+      </p>
+    </div>
+
+    <!-- Banner Destacado: Catálogo de Ropa (Medias y Chalecos) -->
+    <div class="reveal mb-10 rounded-3xl bg-gradient-to-r from-beauty-blush via-beauty-roseSoft to-beauty-blushDeep border border-beauty-border p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+      <div class="text-center md:text-left max-w-xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-beauty-rose text-[11px] font-bold uppercase tracking-wider shadow-xs mb-2.5">
+          🧦 Nuevo • Fotos Referenciales
+        </span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-beauty-charcoal mb-1.5">
+          Catálogo de Ropa: Medias y Chalecos
+        </h3>
+        <p class="text-xs sm:text-sm text-beauty-muted leading-relaxed">
+          Descubre medias tobilleras, largas, térmicas y chalecos de punto o acolchados. Las imágenes son referenciales: consulta tallas, diseños y colores en stock por WhatsApp.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+        <button
+          type="button"
+          onclick="goToRopa(event)"
+          class="px-6 py-3 rounded-full bg-beauty-rose hover:bg-beauty-roseDark text-white text-xs sm:text-sm font-bold shadow-md shadow-beauty-rose/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+        >
+          Ver solo Ropa
+        </button>
+        <button
+          type="button"
+          onclick="selectCategory('Todos')"
+          class="px-5 py-3 rounded-full bg-white hover:bg-beauty-blush text-beauty-charcoal border border-beauty-border text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+        >
+          Ver todo (35)
+        </button>
+      </div>
+    </div>
+
+    <!-- Controles: Pills de categoría + Buscador + Orden -->
+    <div id="categorias" class="scroll-mt-24 space-y-5 mb-10">
+      <!-- Pills de categoría -->
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 justify-start md:justify-center">
+        <!-- Se renderizan dinámicamente con JS -->
+      </div>
+
+      <!-- Buscador y Selector de orden -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-beauty-roseSoft/70 border border-beauty-border/70 p-3 rounded-2xl">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-beauty-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Buscar perfume, L'Bel, Ésika, talco, chaleco, medias..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-beauty-border text-sm text-beauty-charcoal placeholder:text-beauty-muted/70 focus:outline-none focus:ring-2 focus:ring-beauty-rose/30 focus:border-beauty-rose transition-all"
+          />
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <span id="resultsCounter" class="text-xs font-semibold text-beauty-muted whitespace-nowrap">
+            Mostrando 35 productos
+          </span>
+          <select
+            id="sortSelect"
+            aria-label="Ordenar productos"
+            class="px-3.5 py-2.5 rounded-xl bg-white border border-beauty-border text-xs sm:text-sm font-semibold text-beauty-charcoal focus:outline-none focus:ring-2 focus:ring-beauty-rose/30 cursor-pointer"
+          >
+            <option value="featured">Ordenar: Destacados</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grilla de Productos -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Se renderizan dinámicamente con JS -->
+    </div>
+
+    <!-- Estado vacío si no hay resultados -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-beauty-roseSoft rounded-3xl border border-beauty-border">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="font-serif text-xl font-bold text-beauty-charcoal mb-1">No encontramos ese producto</h3>
+      <p class="text-sm text-beauty-muted mb-5">Prueba con otra palabra o limpia los filtros para ver todo el catálogo.</p>
+      <button
+        type="button"
+        onclick="resetFilters()"
+        class="px-6 py-2.5 rounded-full bg-beauty-rose hover:bg-beauty-roseDark text-white text-sm font-bold transition-colors cursor-pointer"
+      >
+        Ver todos los productos
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       6. SECCIÓN DE BENEFICIOS (100% PRESENCIAL & YAPE)
+       ========================================================= -->
+  <section id="beneficios" class="bg-gradient-to-b from-beauty-roseSoft to-white py-16 border-t border-beauty-border/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-12 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-beauty-rose">¿Por qué comprar aquí?</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-beauty-charcoal mt-2">
+          Compra segura, directa y sin complicaciones
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal bg-white rounded-3xl p-7 border border-beauty-border shadow-xs hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-beauty-blushDeep text-beauty-rose flex items-center justify-center text-2xl mb-4">
+            📍
+          </div>
+          <h3 class="font-serif text-xl font-bold text-beauty-charcoal mb-2">100% Entrega Presencial</h3>
+          <p class="text-sm text-beauty-muted leading-relaxed">
+            No realizamos envíos ni delivery. Coordinamos directamente por WhatsApp el horario y punto de encuentro en Perú para entregarte tu pedido en mano.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl p-7 border border-beauty-border shadow-xs hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-beauty-yapeLight text-beauty-yape flex items-center justify-center text-2xl mb-4">
+            💜
+          </div>
+          <h3 class="font-serif text-xl font-bold text-beauty-charcoal mb-2">Pago Fácil con Yape</h3>
+          <p class="text-sm text-beauty-muted leading-relaxed">
+            Todos nuestros precios están en Soles (S/). Puedes pagar de forma rápida y segura mediante Yape al coordinar o recibir tu producto.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl p-7 border border-beauty-border shadow-xs hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-beauty-blushDeep text-beauty-rose flex items-center justify-center text-2xl mb-4">
+            ✨
+          </div>
+          <h3 class="font-serif text-xl font-bold text-beauty-charcoal mb-2">Atención Personalizada</h3>
+          <p class="text-sm text-beauty-muted leading-relaxed">
+            Yessenia te asesora directamente por WhatsApp sobre aromas, cuidados de la piel, stock real y tallas o colores disponibles en nuestra línea de ropa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. FOOTER COMPLETO CON REDES SOCIALES Y WHATSAPP
+       ========================================================= -->
+  <footer class="bg-beauty-charcoal text-white pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <!-- Marca -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-beauty-rose to-beauty-berry text-white flex items-center justify-center font-serif font-bold text-lg">
+              Y
+            </div>
+            <span class="font-serif text-xl font-bold">Yessenia Boutique</span>
+          </div>
+          <p class="text-sm text-white/70 leading-relaxed mb-4">
+            Catálogo de belleza L'Bel, Ésika, Cyzone, accesorios y moda en Perú. Entrega 100% presencial y pago fácil con Yape.
+          </p>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-beauty-yape text-white text-xs font-bold">
+            💜 Pagos con Yape (S/)
+          </span>
+        </div>
+
+        <!-- Contacto directo -->
+        <div>
+          <h4 class="font-serif text-lg font-bold mb-4">Contacto Directo</h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li>📱 WhatsApp: <button type="button" onclick="openGeneralWhatsApp()" class="text-pink-300 hover:text-white underline cursor-pointer">+51 986 948 162</button></li>
+            <li>📍 Modalidad: Solo entrega presencial (Perú)</li>
+            <li>💳 Medio de pago: Yape</li>
+          </ul>
+        </div>
+
+        <!-- Redes Sociales -->
+        <div>
+          <h4 class="font-serif text-lg font-bold mb-4">Síguenos en Redes</h4>
+          <p class="text-xs text-white/65 mb-4">Pronto compartiremos novedades, ofertas y más productos en nuestras redes oficiales.</p>
+          <div class="flex items-center gap-3">
+            <!-- Facebook -->
+            <button
+              type="button"
+              onclick="openSocial('facebook')"
+              aria-label="Facebook"
+              class="social-btn w-10 h-10 rounded-xl flex items-center justify-center text-white cursor-pointer"
+              style="background: linear-gradient(135deg, #1877F2 0%, #0C5DC7 100%);"
+            >
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.5V21h3z"/></svg>
+            </button>
+            <!-- Instagram -->
+            <button
+              type="button"
+              onclick="openSocial('instagram')"
+              aria-label="Instagram"
+              class="social-btn w-10 h-10 rounded-xl flex items-center justify-center text-white cursor-pointer"
+              style="background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%);"
+            >
+              <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </button>
+            <!-- TikTok -->
+            <button
+              type="button"
+              onclick="openSocial('tiktok')"
+              aria-label="TikTok"
+              class="social-btn w-10 h-10 rounded-xl bg-black border border-white/15 flex items-center justify-center cursor-pointer"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#25F4EE" d="M15.8 5.2c-.9-.9-1.4-2.1-1.5-3.2h-2.6v12.1c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5 1.1-2.5 2.5-2.5c.3 0 .6.1.9.2V9.1c-.3 0-.6-.1-.9-.1-2.9 0-5.2 2.3-5.2 5.2s2.3 5.2 5.2 5.2 5.2-2.3 5.2-5.2V8.1c1 .7 2.2 1.2 3.5 1.2V6.7c-.8 0-1.5-.3-2.1-.8v-.7z" transform="translate(-0.7,-0.5)"/>
+                <path fill="#FE2C55" d="M15.8 5.2c-.9-.9-1.4-2.1-1.5-3.2h-2.6v12.1c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5 1.1-2.5 2.5-2.5c.3 0 .6.1.9.2V9.1c-.3 0-.6-.1-.9-.1-2.9 0-5.2 2.3-5.2 5.2s2.3 5.2 5.2 5.2 5.2-2.3 5.2-5.2V8.1c1 .7 2.2 1.2 3.5 1.2V6.7c-.8 0-1.5-.3-2.1-.8v-.7z" transform="translate(0.7,0.5)"/>
+                <path fill="#FFFFFF" d="M15.8 5.2c-.9-.9-1.4-2.1-1.5-3.2h-2.6v12.1c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5 1.1-2.5 2.5-2.5c.3 0 .6.1.9.2V9.1c-.3 0-.6-.1-.9-.1-2.9 0-5.2 2.3-5.2 5.2s2.3 5.2 5.2 5.2 5.2-2.3 5.2-5.2V8.1c1 .7 2.2 1.2 3.5 1.2V6.7c-.8 0-1.5-.3-2.1-.8v-.7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-white/50">
+        © <span id="currentYear"></span> Yessenia Boutique — Perú. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       8. BOTÓN FLOTANTE DE WHATSAPP CON PULSO
+       ========================================================= -->
+  <button
+    type="button"
+    onclick="openGeneralWhatsApp()"
+    aria-label="Escribir a Yessenia por WhatsApp"
+    class="wa-pulse fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+  >
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 005.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.41zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.84 9.84 0 01-1.52-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.8 9.8 0 012.89 6.98c0 5.45-4.43 9.83-9.87 9.83zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </button>
+
+  <!-- =========================================================
+       9. MODAL DE VISTA RÁPIDA ("VER DETALLE")
+       ========================================================= -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-beauty-border relative animate-[fadeIn_0.2s_ease]">
+      <button
+        type="button"
+        onclick="closeQuickView()"
+        aria-label="Cerrar detalle"
+        class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-beauty-blush text-beauty-charcoal flex items-center justify-center shadow-md cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Foto grande -->
+        <div class="bg-beauty-blush relative aspect-square md:aspect-auto">
+          <img id="qvImage" src="" alt="" class="w-full h-full object-cover" />
+          <span id="qvBadge" class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-xs"></span>
+        </div>
+
+        <!-- Información -->
+        <div class="p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <p id="qvBrand" class="text-xs font-extrabold uppercase tracking-[0.18em] text-beauty-rose mb-1"></p>
+            <h3 id="qvName" class="font-serif text-2xl font-bold text-beauty-charcoal leading-snug mb-2"></h3>
+
+            <div class="flex items-baseline gap-2.5 mb-4">
+              <span id="qvPrice" class="text-2xl font-extrabold text-beauty-rose"></span>
+              <span id="qvOldPrice" class="text-sm text-beauty-muted line-through hidden"></span>
+            </div>
+
+            <p id="qvDescription" class="text-sm text-beauty-muted leading-relaxed mb-4"></p>
+
+            <div id="qvRefNotice" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-medium">
+              📸 Foto referencial: consulta tallas, colores y diseños disponibles en stock por WhatsApp.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-beauty-roseSoft border border-beauty-border text-xs text-beauty-charcoal space-y-1 mb-5">
+              <p class="font-semibold">📍 Entrega 100% presencial en Perú</p>
+              <p class="font-semibold text-beauty-yape">💜 Pago fácil y seguro con Yape</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button
+              id="qvWhatsAppBtn"
+              type="button"
+              class="w-full py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold shadow-md transition-colors cursor-pointer"
+            >
+              Pedir por WhatsApp
+            </button>
+            <button
+              id="qvAddCartBtn"
+              type="button"
+              class="w-full py-2.5 rounded-full bg-beauty-blush hover:bg-beauty-blushDeep text-beauty-rose text-sm font-bold border border-beauty-border transition-colors cursor-pointer"
+            >
+              + Agregar a mi lista
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       10. PANEL LATERAL DESLIZABLE (DRAWER) "MI LISTA DE PEDIDO"
+       ========================================================= -->
+  <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cabecera -->
+    <div class="p-5 border-b border-beauty-border flex items-center justify-between bg-beauty-roseSoft">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-beauty-charcoal">Mi Lista de Pedido</h3>
+        <p class="text-xs text-beauty-muted">Entrega presencial • Pago con Yape</p>
+      </div>
+      <button
+        type="button"
+        onclick="toggleCartDrawer(false)"
+        aria-label="Cerrar lista"
+        class="w-9 h-9 rounded-full bg-white hover:bg-beauty-blushDeep text-beauty-charcoal flex items-center justify-center border border-beauty-border cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Lista de productos -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <!-- Resumen y botón WhatsApp -->
+    <div class="p-5 border-t border-beauty-border bg-beauty-roseSoft/60 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="font-semibold text-beauty-muted">Subtotal estimado</span>
+        <span id="cartSubtotal" class="text-xl font-extrabold text-beauty-rose">S/ 0.00</span>
+      </div>
+      <p class="text-[11px] text-beauty-muted">
+        💜 Pagas con Yape al coordinar tu entrega presencial con Yessenia.
+      </p>
+      <button
+        type="button"
+        onclick="sendCartToWhatsApp()"
+        class="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold shadow-lg transition-all cursor-pointer"
+      >
+        Enviar pedido completo por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       11. TOAST DE NOTIFICACIONES
+       ========================================================= -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-beauty-charcoal text-white text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    Notificación
+  </div>
+
+  <!-- =========================================================
+       12. LÓGICA JAVASCRIPT COMPLETA
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN PRINCIPAL DE LA TIENDA Y REDES SOCIALES
+    // =========================================================
+    const CONFIG = {
+      STORE_NAME: "Yessenia Boutique",
+      WHATSAPP_NUMBER: "51986948162",
+      CURRENCY: "S/ ",
+      SOCIAL_LINKS: {
+        facebook: "",
+        instagram: "",
+        tiktok: ""
+      }
+    };
+
+    // Emojis seguros en Unicode para WhatsApp
+    const WA_EMOJI = {
+      wave: "\u{1F44B}",
+      heart: "\u{1F496}",
+      sparkles: "\u2728",
+      purpleHeart: "\u{1F49C}",
+      bag: "\u{1F6CD}\uFE0F",
+      money: "\u{1F4B0}",
+      pin: "\u{1F4CD}",
+      check: "\u2705"
+    };
+
+    // =========================================================
+    // LOS 35 PRODUCTOS EXACTOS DEL CATÁLOGO (FOTOS 100% ÚNICAS)
+    // =========================================================
+    const PRODUCTS = [
+      // --- BLOQUE 1: 9 PRODUCTOS REALES ---
+      {
+        id: 1,
+        name: "Sweet Black Intense",
+        brand: "Cyzone",
+        category: "Perfumes",
+        price: 23.00,
+        oldPrice: 44.90,
+        badge: "OFERTA",
+        highlight: "Almendra Tostada y Vainilla • Muy Alta Concentración",
+        description: "Fragancia femenina oriental dulce que realza tu sensualidad con irresistibles notas de almendra tostada y vainilla. Concentración muy alta.",
+        image: "img/sweet-black-intense.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 2,
+        name: "Momentos Radiantes",
+        brand: "Ésika",
+        category: "Perfumes",
+        price: 23.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Aroma Floral Frutal",
+        description: "Colonia femenina con delicado aroma floral frutal inspirada en la frescura y alegría de cada día.",
+        image: "img/momentos-radiantes.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 3,
+        name: "Défense Total Protector Solar FPS 50",
+        brand: "L'Bel",
+        category: "Skincare",
+        price: 25.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Anti-Edad • Crema Gel Invisible • Tri-Hialurónico",
+        description: "Protector solar dermocosmético FPS 50 contra rayos UVA, UVB, IR y luz azul. Crema gel invisible hidratante con ácido tri-hialurónico y colágeno.",
+        image: "img/defense-total-fps50.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 4,
+        name: "Sweet Black Iconic",
+        brand: "Cyzone",
+        category: "Perfumes",
+        price: 28.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Oriental Dulce Frutal • Proceso Essenttech",
+        description: "Irresistible aroma a vainilla con dulces notas de manzana y adictivo caramelo. Muy alta concentración con proceso Essenttech.",
+        image: "img/sweet-black-iconic.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 5,
+        name: "Nocturne Ojos Sérum",
+        brand: "L'Bel",
+        category: "Skincare",
+        price: 30.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Con Ácido Hialurónico • Contorno de Ojos",
+        description: "Sérum nocturno con ácido hialurónico que minimiza bolsas y ojeras, reduce patas de gallo y aporta mayor firmeza al contorno de ojos.",
+        image: "img/nocturne-ojos.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 6,
+        name: "Set de 4 Pares de Aretes",
+        brand: "Accesorios",
+        category: "Accesorios",
+        price: 28.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Estuche Rosa • Mariposa, Corazón, Lazo y Perla",
+        description: "Hermoso estuche con 4 pares de aretes variados: mariposas fucsia/plateado, corazones plateados, lazos dorados y perlas clásicas.",
+        image: "img/set-aretes.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 7,
+        name: "Concentré 15% Ácido Hialurónico 30 ml",
+        brand: "L'Bel",
+        category: "Skincare",
+        price: 35.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Suero Intensivo • Reductor de Arrugas",
+        description: "Suero facial intensivo de 30 ml con 15% de complejo con ácido hialurónico que hidrata profundamente y reduce la apariencia de arrugas.",
+        image: "img/concentre-hialuronico.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 8,
+        name: "Essential Agua Micelar Antiedad 45 ml",
+        brand: "L'Bel",
+        category: "Skincare",
+        price: 15.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Con Ácido Hialurónico • Formato Práctico",
+        description: "Agua micelar efecto antiedad de 45 ml formulada con ácido hialurónico. Limpia y cuida la piel con suavidad.",
+        image: "img/agua-micelar-45ml.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 9,
+        name: "Prints Fragancia (c/u)",
+        brand: "Cyzone",
+        category: "Perfumes",
+        price: 16.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Precio especial por unidad",
+        description: "Fragancia juvenil Prints de Cyzone en presentación de oferta especial a S/ 16.00 cada unidad.",
+        image: "img/prints-cyzone.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"
+      },
+
+      // --- BLOQUE 2: 10 PRODUCTOS REALES ---
+      {
+        id: 10,
+        name: "All Black VIP 90 ml",
+        brand: "Cyzone",
+        category: "Perfumes",
+        price: 28.00,
+        oldPrice: 64.90,
+        badge: "NUEVO",
+        highlight: "Oriental Maderoso • Muy Alta Concentración",
+        description: "Eau de parfum masculino de 90 ml que combina el toque especiado de la pimienta negra con la calidez del ámbar y sándalo.",
+        image: "img/all-black-vip.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 11,
+        name: "Kalos Sport",
+        brand: "Ésika",
+        category: "Perfumes",
+        price: 30.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Fragancia Masculina • Fresca y Deportiva",
+        description: "Perfume masculino Kalos Sport con notas cítricas y energizantes, ideal para hombres activos y seguros.",
+        image: "img/kalos-sport.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 12,
+        name: "Nitro",
+        brand: "Cyzone",
+        category: "Perfumes",
+        price: 30.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Fragancia Masculina • Aroma Intenso",
+        description: "Clásico perfume masculino Nitro de Cyzone con aroma moderno, varonil y de excelente fijación.",
+        image: "img/nitro-cyzone.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 13,
+        name: "Estuche Perfeccionador Cejas y Ojos",
+        brand: "L'Bel",
+        category: "Maquillaje",
+        price: 25.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "4 Tonos + Brochas + Espejo Integrado",
+        description: "Estuche completo para lograr cejas y ojos perfectos en 4 pasos. Incluye sombras, iluminador, brochas y espejo.",
+        image: "img/estuche-cejas-lbel.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 14,
+        name: "Dancing Night Loción Perfumada",
+        brand: "Cyzone",
+        category: "Corporal",
+        price: 20.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Hidrata hasta 24h • Ciruela y Vainilla",
+        description: "Crema corporal perfumada que hidrata tu piel hasta por 24 horas con un adictivo aroma oriental dulce de ciruela y vainilla.",
+        image: "img/dancing-night.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 15,
+        name: "Nocturne Sérum Renovador Nocturno 30 ml",
+        brand: "L'Bel",
+        category: "Skincare",
+        price: 35.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Todo tipo de cutis • Rápida absorción",
+        description: "Suero facial renovador nocturno de 30 ml que duplica el poder de renovación para una piel hidratada y visiblemente más joven.",
+        image: "img/nocturne-serum.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 16,
+        name: "Essential Agua Micelar Todo en 1 (180 ml)",
+        brand: "L'Bel",
+        category: "Skincare",
+        price: 23.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "12% Care Complex • Limpia y Tonifica",
+        description: "Agua micelar de 180 ml con poder todo en 1: limpia, desmaquilla, tonifica y cuida incluso la piel sensible sin enjuague.",
+        image: "img/agua-micelar-180ml.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 17,
+        name: "Reloj Robbie",
+        brand: "Accesorios",
+        category: "Accesorios",
+        price: 50.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Caja 44 mm Baño Hematite • Correa Azul",
+        description: "Reloj masculino elegante y único con caja de metal en baño hematite de 44 mm, dial azul con 2 cronógrafos decorativos y correa azul.",
+        image: "img/reloj-robbie.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 18,
+        name: "Fist Team",
+        brand: "Cyzone",
+        category: "Perfumes",
+        price: 25.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Fragancia Masculina • Frasco Negro",
+        description: "Colonia masculina Fist Team de Cyzone con aroma intenso, moderno y perfecto para destacar en cualquier momento.",
+        image: "img/fist-team.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 19,
+        name: "Fist",
+        brand: "Cyzone",
+        category: "Perfumes",
+        price: 25.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Fragancia Masculina • Aroma Fresco",
+        description: "Colonia masculina clásica de Cyzone en frasco azul turquesa con aroma fresco, juvenil y lleno de energía.",
+        image: "img/fist-cyzone.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=700&q=85"
+      },
+
+      // --- BLOQUE 3: 10 PRODUCTOS REALES (ÉSIKA & L'BEL) ---
+      {
+        id: 20,
+        name: "Men Extreme Colonia Refrescante 200 ml",
+        brand: "Ésika",
+        category: "Perfumes",
+        price: 20.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "200 ml • Colonia Refrescante",
+        description: "Colonia refrescante masculina de 200 ml con aroma fresco e intenso, ideal para acompañarte en tu rutina diaria.",
+        image: "img/men-extreme.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 21,
+        name: "Imágenes Pour Femme Talco Perfumado 140 g",
+        brand: "Ésika",
+        category: "Corporal",
+        price: 15.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "140 g • Talco Perfumado Femenino",
+        description: "Talco perfumado femenino de 140 g que deja la piel suave, fresca y delicadamente aromatizada durante todo el día.",
+        image: "img/talco-imagenes.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 22,
+        name: "Salvaje Talco Desodorante 140 g",
+        brand: "Ésika",
+        category: "Corporal",
+        price: 15.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "140 g • Talco Desodorante Masculino",
+        description: "Talco desodorante masculino de 140 g con protección y frescura prolongada con el clásico aroma Salvaje.",
+        image: "img/talco-salvaje.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1556228841-a3c527ebefe5?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 23,
+        name: "Multicare Talco para Pies 230 g",
+        brand: "Ésika",
+        category: "Corporal",
+        price: 20.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "230 g • Sistema 24h Sec-Control",
+        description: "Talco antitranspirante y desodorante para pies de 230 g con sistema 24 horas Sec-Control, dermatológicamente probado.",
+        image: "img/talco-pies-multicare.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 24,
+        name: "Kalos Sport Talco Desodorante",
+        brand: "Ésika",
+        category: "Corporal",
+        price: 15.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Ideal para el Deporte • Cítrico Amaderado",
+        description: "Talco desodorante masculino con frescura cítrica, aromática y amaderada, pensado para el deporte y el día a día.",
+        image: "img/talco-kalos-sport.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 25,
+        name: "Alviento Shampoo 3 en 1 Hidratación 1 L",
+        brand: "Ésika",
+        category: "Cabello",
+        price: 20.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "1 Litro • Sin Sal • Alta Hidratación",
+        description: "Shampoo + acondicionador + tratamiento 3 en 1 de 1 litro sin sal para alta hidratación y protección del cabello.",
+        image: "img/shampoo-alviento-morado.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 26,
+        name: "Agú Talco para Bebé Aroma Relajante",
+        brand: "Ésika",
+        category: "Corporal",
+        price: 28.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Lavanda y Jazmín • Libre de Parabenos",
+        description: "Talco suave para bebé con aroma relajante de lavanda y jazmín, libre de parabenos y colorantes.",
+        image: "img/talco-agu.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 27,
+        name: "Alviento Shampoo 3 en 1 Fortalecimiento 1 L",
+        brand: "Ésika",
+        category: "Cabello",
+        price: 20.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "1 Litro • Sin Sal • Prevención Caída",
+        description: "Shampoo 3 en 1 de 1 litro sin sal con óleo de macadamia, oliva y quinua para máximo fortalecimiento y prevención de caída.",
+        image: "img/shampoo-alviento-naranja.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 28,
+        name: "Freshing Body Splash Colonia Cítrica 750 ml",
+        brand: "Ésika",
+        category: "Corporal",
+        price: 35.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "750 ml • NaturalCare • Aroma Cítrico",
+        description: "Refrescante body splash tamaño familiar de 750 ml con notas cítricas revitalizantes de la línea NaturalCare.",
+        image: "img/freshing-body-splash.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 29,
+        name: "Jabones Veganos Botanology Pack x3",
+        brand: "L'Bel",
+        category: "Corporal",
+        price: 15.00,
+        oldPrice: null,
+        badge: "OFERTA",
+        highlight: "Vienen 3 Unidades • Miel o Karité",
+        description: "Exquisita limpieza con ingredientes de origen natural. Elige tu caja de 3 jabones vegetales en aroma Miel o Manteca de Karité.",
+        image: "img/jabones-botanology.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=700&q=85"
+      },
+
+      // --- BLOQUE 4: CATÁLOGO DE ROPA (MEDIAS Y CHALECOS - FOTOS REFERENCIALES) ---
+      {
+        id: 30,
+        name: "Pack de Medias Tobilleras Suaves",
+        brand: "Moda & Ropa",
+        category: "Ropa",
+        price: 12.00,
+        oldPrice: null,
+        badge: "REFERENCIAL",
+        isReference: true,
+        highlight: "Algodón Suave • Consulta colores en stock",
+        description: "Medias tobilleras cómodas y transpirables para uso diario o deportivo. Foto referencial: consulta colores y diseños disponibles por WhatsApp.",
+        image: "img/ropa-medias-tobilleras.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 31,
+        name: "Medias Largas Estampadas / Casuales",
+        brand: "Moda & Ropa",
+        category: "Ropa",
+        price: 15.00,
+        oldPrice: null,
+        badge: "REFERENCIAL",
+        isReference: true,
+        highlight: "Diseños Modernos • Talla Estándar",
+        description: "Medias largas de estilo casual con diseños modernos y textura suave. Foto referencial: pregunta por los modelos disponibles hoy.",
+        image: "img/ropa-medias-largas.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1613151848917-80e67f421fff?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 32,
+        name: "Medias Térmicas Acolchadas Invierno",
+        brand: "Moda & Ropa",
+        category: "Ropa",
+        price: 18.00,
+        oldPrice: null,
+        badge: "REFERENCIAL",
+        isReference: true,
+        highlight: "Súper Abrigadoras • Ideales para el Frío",
+        description: "Medias gruesas y abrigadoras perfectas para días fríos o estar cómoda en casa. Foto referencial: consulta colores disponibles.",
+        image: "img/ropa-medias-termicas.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 33,
+        name: "Chaleco Tejido de Punto Clásico",
+        brand: "Moda & Ropa",
+        category: "Ropa",
+        price: 45.00,
+        oldPrice: null,
+        badge: "REFERENCIAL",
+        isReference: true,
+        highlight: "Tejido Suave • Consulta tallas y tonos",
+        description: "Chaleco de punto versátil ideal para combinar con blusas o camisas. Foto referencial: consulta tallas y colores disponibles por WhatsApp.",
+        image: "img/ropa-chaleco-punto.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 34,
+        name: "Chaleco Acolchado Ligero Urbano",
+        brand: "Moda & Ropa",
+        category: "Ropa",
+        price: 65.00,
+        oldPrice: null,
+        badge: "REFERENCIAL",
+        isReference: true,
+        highlight: "Abrigador y Ligero • Estilo Casual",
+        description: "Chaleco acolchado moderno, ligero y abrigador para el día a día. Foto referencial: consulta tallas y colores en stock con Yessenia.",
+        image: "img/ropa-chaleco-acolchado.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id: 35,
+        name: "Chaleco Oversize Elegante",
+        brand: "Moda & Ropa",
+        category: "Ropa",
+        price: 55.00,
+        oldPrice: null,
+        badge: "REFERENCIAL",
+        isReference: true,
+        highlight: "Corte Moderno • Tendencia",
+        description: "Chaleco de corte oversize con caída elegante para elevar cualquier look. Foto referencial: consulta disponibilidad actual por WhatsApp.",
+        image: "img/ropa-chaleco-oversize.jpg",
+        fallbackImage: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=85"
+      }
+    ];
+
+    const CATEGORIES = [
+      "Todos",
+      "Perfumes",
+      "Skincare",
+      "Maquillaje",
+      "Corporal",
+      "Cabello",
+      "Accesorios",
+      "Ropa"
+    ];
+
+    const ANNOUNCEMENTS = [
+      "📍 Entrega 100% presencial en Perú • Coordina tu punto de encuentro por WhatsApp",
+      "💜 Paga fácil y rápido con Yape • Precios de oferta en Soles (S/)",
+      "✨ Ofertas reales L'Bel, Ésika, Cyzone + Nuevo Catálogo de Ropa (Medias y Chalecos)"
+    ];
+
+    // =========================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================
+    let activeCategory = "Todos";
+    let searchQuery = "";
+    let sortBy = "featured";
+    let cart = [];
+    let currentQuickViewProductId = null;
+    let toastTimer = null;
+    let announcementIndex = 0;
+
+    // =========================================================
+    // UTILIDADES GENERALES
+    // =========================================================
+    function formatPrice(amount) {
+      return `${CONFIG.CURRENCY}${Number(amount).toFixed(2)}`;
+    }
+
+    function openWhatsApp(message) {
+      const encoded = encodeURIComponent(message);
+      const url = `https://api.whatsapp.com/send?phone=${CONFIG.WHATSAPP_NUMBER}&text=${encoded}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openGeneralWhatsApp() {
+      const msg =
+        `Hola Yessenia ${WA_EMOJI.wave}${WA_EMOJI.heart}\n\n` +
+        `Estuve viendo el catálogo de *${CONFIG.STORE_NAME}* ${WA_EMOJI.sparkles} y quiero consultar disponibilidad para *entrega presencial* y pago con *Yape* ${WA_EMOJI.purpleHeart}.\n\n` +
+        `¿Me podrías ayudar, por favor?`;
+      openWhatsApp(msg);
+    }
+
+    function openSocial(platform) {
+      const link = CONFIG.SOCIAL_LINKS[platform];
+      if (link && link.trim() !== "") {
+        window.open(link, "_blank", "noopener,noreferrer");
+      } else {
+        showToast("Próximamente disponible ✨");
+      }
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.remove("opacity-0", "translate-y-3", "pointer-events-none");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3", "pointer-events-none");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2800);
+    }
+
+    function createSvgPlaceholder(title) {
+      const safeTitle = String(title || CONFIG.STORE_NAME)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .slice(0, 34);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFF0F5"/>
+            <stop offset="100%" stop-color="#FCE7F3"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="600" fill="url(#g)"/>
+        <circle cx="300" cy="240" r="64" fill="#D81B60" opacity="0.12"/>
+        <text x="300" y="255" text-anchor="middle" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="#D81B60">Y</text>
+        <text x="300" y="345" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1F1A24">${safeTitle}</text>
+        <text x="300" y="382" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6B6073">Yessenia Boutique</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function handleImgError(imgEl, fallbackUrl, title) {
+      const step = Number(imgEl.dataset.errStep || 0);
+      if (step === 0 && fallbackUrl) {
+        imgEl.dataset.errStep = "1";
+        imgEl.src = fallbackUrl;
+      } else if (step <= 1) {
+        imgEl.dataset.errStep = "2";
+        imgEl.src = createSvgPlaceholder(title);
+      }
+    }
+
+    // =========================================================
+    // FILTROS Y RENDERIZADO DE PRODUCTOS
+    // =========================================================
+    function renderCategoryPills() {
+      const container = document.getElementById("categoryPills");
+      if (!container) return;
+
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const count =
+          cat === "Todos"
+            ? PRODUCTS.length
+            : PRODUCTS.filter((p) => p.category === cat).length;
+        const isActive = activeCategory === cat;
+        const activeClasses = isActive
+          ? "bg-beauty-rose text-white border-beauty-rose shadow-md shadow-beauty-rose/25"
+          : "bg-white text-beauty-charcoal border-beauty-border hover:bg-beauty-blush hover:border-beauty-rose/40";
+
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-full border text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 ${activeClasses}"
+          >
+            <span>${cat}</span>
+            <span class="text-[11px] opacity-80">(${count})</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(category) {
+      activeCategory = category;
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function goToRopa(event) {
+      if (event) event.preventDefault();
+      selectCategory("Ropa");
+      const target = document.getElementById("categorias");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function resetFilters() {
+      activeCategory = "Todos";
+      searchQuery = "";
+      sortBy = "featured";
+      const searchInput = document.getElementById("searchInput");
+      const sortSelect = document.getElementById("sortSelect");
+      if (searchInput) searchInput.value = "";
+      if (sortSelect) sortSelect.value = "featured";
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function getFilteredProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = PRODUCTS.filter((p) => {
+        const matchesCat = activeCategory === "Todos" || p.category === activeCategory;
+        const matchesQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.highlight.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (sortBy === "price-asc") {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (sortBy === "price-desc") {
+        list = [...list].sort((a, b) => b.price - a.price);
+      }
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const counter = document.getElementById("resultsCounter");
+      if (!grid) return;
+
+      const list = getFilteredProducts();
+
+      if (counter) {
+        counter.textContent = `Mostrando ${list.length} producto${list.length === 1 ? "" : "s"}`;
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        if (emptyState) emptyState.classList.remove("hidden");
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add("hidden");
+
+      grid.innerHTML = list
+        .map((p) => {
+          const badgeStyle = p.isReference
+            ? "bg-amber-500 text-white"
+            : p.badge === "NUEVO"
+            ? "bg-beauty-charcoal text-white"
+            : "bg-beauty-rose text-white";
+
+          const oldPriceHtml = p.oldPrice
+            ? `<span class="text-xs text-beauty-muted line-through">${formatPrice(p.oldPrice)}</span>`
+            : "";
+
+          const refTag = p.isReference
+            ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-xs text-white text-[10px] font-bold">📸 Foto referencial</span>`
+            : "";
+
+          const safeTitle = p.name.replace(/'/g, "\\'");
+
+          return `
+            <article class="product-card bg-white rounded-3xl border border-beauty-border overflow-hidden shadow-xs hover:shadow-xl hover:shadow-beauty-rose/10 transition-all duration-300 flex flex-col">
+              <!-- Imagen clickeable -->
+              <div
+                onclick="openQuickView(${p.id})"
+                class="relative aspect-square bg-beauty-blush overflow-hidden cursor-pointer group"
+              >
+                <img
+                  src="${p.image}"
+                  alt="${p.name}"
+                  loading="lazy"
+                  onerror="handleImgError(this, '${p.fallbackImage}', '${safeTitle}')"
+                  class="product-img w-full h-full object-cover transition-transform duration-500"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow-xs ${badgeStyle}">
+                  ${p.badge}
+                </span>
+                ${refTag}
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-beauty-charcoal text-[11px] font-bold shadow-sm opacity-90 group-hover:opacity-100 transition-opacity">
+                  Ver detalle
+                </span>
+              </div>
+
+              <!-- Contenido -->
+              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-beauty-rose">${p.brand}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-beauty-yapeLight text-beauty-yape">Yape</span>
+                  </div>
+
+                  <h3
+                    onclick="openQuickView(${p.id})"
+                    class="font-serif text-lg font-bold text-beauty-charcoal leading-snug mb-1.5 cursor-pointer hover:text-beauty-rose transition-colors line-clamp-2"
+                  >
+                    ${p.name}
+                  </h3>
+
+                  <p class="text-xs text-beauty-muted leading-relaxed mb-3 line-clamp-2">
+                    ${p.highlight}
+                  </p>
+                </div>
+
+                <div>
+                  <div class="flex items-baseline gap-2 mb-3.5">
+                    <span class="text-xl font-extrabold text-beauty-charcoal">${formatPrice(p.price)}</span>
+                    ${oldPriceHtml}
+                  </div>
+
+                  <div class="space-y-2">
+                    <button
+                      type="button"
+                      onclick="orderSingleProduct(${p.id})"
+                      class="w-full py-2.5 px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
+                    >
+                      Pedir por WhatsApp
+                    </button>
+                    <button
+                      type="button"
+                      onclick="addToCart(${p.id})"
+                      class="w-full py-2 px-4 rounded-full bg-beauty-blush hover:bg-beauty-blushDeep text-beauty-rose text-xs font-bold border border-beauty-border transition-colors cursor-pointer"
+                    >
+                      + Agregar a mi lista
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================
+    // PEDIDO INDIVIDUAL POR WHATSAPP
+    // =========================================================
+    function orderSingleProduct(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const extraRopa = product.isReference
+        ? `\n${WA_EMOJI.sparkles} *Nota:* Vi que la foto es referencial, ¿me confirmas tallas/colores en stock?`
+        : "";
+
+      const msg =
+        `Hola Yessenia ${WA_EMOJI.wave}${WA_EMOJI.heart}\n\n` +
+        `Quiero reservar este producto de *${CONFIG.STORE_NAME}* ${WA_EMOJI.sparkles}:\n\n` +
+        `${WA_EMOJI.bag} *Producto:* ${product.name} (${product.brand})\n` +
+        `${WA_EMOJI.money} *Precio:* ${formatPrice(product.price)}\n` +
+        `${WA_EMOJI.pin} *Modalidad:* Entrega presencial (Perú)\n` +
+        `${WA_EMOJI.purpleHeart} *Pago:* Yape` +
+        `${extraRopa}\n\n` +
+        `¿Me confirmas disponibilidad y horario para coordinar la entrega? ${WA_EMOJI.check}`;
+
+      openWhatsApp(msg);
+    }
+
+    // =========================================================
+    // MODAL DE VISTA RÁPIDA (QUICK VIEW)
+    // =========================================================
+    function openQuickView(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      currentQuickViewProductId = product.id;
+
+      const modal = document.getElementById("quickViewModal");
+      const img = document.getElementById("qvImage");
+      const badge = document.getElementById("qvBadge");
+      const brand = document.getElementById("qvBrand");
+      const name = document.getElementById("qvName");
+      const price = document.getElementById("qvPrice");
+      const oldPrice = document.getElementById("qvOldPrice");
+      const desc = document.getElementById("qvDescription");
+      const refNotice = document.getElementById("qvRefNotice");
+      const waBtn = document.getElementById("qvWhatsAppBtn");
+      const addBtn = document.getElementById("qvAddCartBtn");
+
+      img.dataset.errStep = "0";
+      img.src = product.image;
+      img.alt = product.name;
+      img.onerror = () => handleImgError(img, product.fallbackImage, product.name);
+
+      badge.textContent = product.badge;
+      badge.className =
+        "absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-xs " +
+        (product.isReference
+          ? "bg-amber-500 text-white"
+          : product.badge === "NUEVO"
+          ? "bg-beauty-charcoal text-white"
+          : "bg-beauty-rose text-white");
+
+      brand.textContent = `${product.brand} • ${product.category}`;
+      name.textContent = product.name;
+      price.textContent = formatPrice(product.price);
+
+      if (product.oldPrice) {
+        oldPrice.textContent = formatPrice(product.oldPrice);
+        oldPrice.classList.remove("hidden");
+      } else {
+        oldPrice.classList.add("hidden");
+      }
+
+      desc.textContent = product.description;
+
+      if (product.isReference) {
+        refNotice.classList.remove("hidden");
+      } else {
+        refNotice.classList.add("hidden");
+      }
+
+      waBtn.onclick = () => orderSingleProduct(product.id);
+      addBtn.onclick = () => {
+        addToCart(product.id);
+        closeQuickView();
+      };
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById("quickViewModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // =========================================================
+    // PANEL LATERAL "MI LISTA DE PEDIDO"
+    // =========================================================
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+      showToast(`Agregado a tu lista: ${product.name} ✨`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      const badge = document.getElementById("cartCountBadge");
+      const subtotalEl = document.getElementById("cartSubtotal");
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      if (badge) badge.textContent = totalQty;
+      if (subtotalEl) subtotalEl.textContent = formatPrice(totalPrice);
+
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="text-4xl mb-3">🛍️</div>
+            <p class="font-serif text-lg font-bold text-beauty-charcoal mb-1">Tu lista está vacía</p>
+            <p class="text-xs text-beauty-muted">Agrega tus productos favoritos para enviar un solo pedido a Yessenia por WhatsApp.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map((item) => {
+          const safeTitle = item.name.replace(/'/g, "\\'");
+          return `
+            <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-beauty-roseSoft/70 border border-beauty-border">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                onerror="handleImgError(this, '${item.fallbackImage}', '${safeTitle}')"
+                class="w-16 h-16 rounded-xl object-cover bg-white shrink-0"
+              />
+              <div class="flex-1 min-w-0">
+                <p class="text-[10px] font-bold uppercase text-beauty-rose">${item.brand}</p>
+                <h4 class="text-xs sm:text-sm font-bold text-beauty-charcoal truncate">${item.name}</h4>
+                <p class="text-xs font-extrabold text-beauty-charcoal mt-0.5">${formatPrice(item.price)}</p>
+
+                <div class="flex items-center justify-between mt-2">
+                  <div class="inline-flex items-center rounded-full bg-white border border-beauty-border">
+                    <button type="button" onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 text-xs font-bold text-beauty-charcoal hover:text-beauty-rose cursor-pointer">−</button>
+                    <span class="px-2 text-xs font-bold">${item.qty}</span>
+                    <button type="button" onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 text-xs font-bold text-beauty-charcoal hover:text-beauty-rose cursor-pointer">+</button>
+                  </div>
+                  <button type="button" onclick="removeFromCart(${item.id})" class="text-[11px] font-semibold text-beauty-muted hover:text-beauty-rose cursor-pointer">
+                    Quitar
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById("cartOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (!overlay || !drawer) return;
+
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+        document.body.style.overflow = "hidden";
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function sendCartToWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Agrega al menos un producto a tu lista 🛍️");
+        return;
+      }
+
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const lines = cart
+        .map(
+          (item, i) =>
+            `${i + 1}. *${item.name}* (${item.brand}) x${item.qty} — ${formatPrice(item.price * item.qty)}`
+        )
+        .join("\n");
+
+      const msg =
+        `Hola Yessenia ${WA_EMOJI.wave}${WA_EMOJI.heart}\n\n` +
+        `Quiero reservar esta lista de productos de *${CONFIG.STORE_NAME}* ${WA_EMOJI.sparkles}:\n\n` +
+        `${lines}\n\n` +
+        `${WA_EMOJI.money} *Total estimado:* ${formatPrice(total)}\n` +
+        `${WA_EMOJI.pin} *Modalidad:* Entrega presencial (Perú)\n` +
+        `${WA_EMOJI.purpleHeart} *Pago:* Yape\n\n` +
+        `¿Me confirmas disponibilidad y horario para coordinar la entrega? ${WA_EMOJI.check}`;
+
+      openWhatsApp(msg);
+    }
+
+    // =========================================================
+    // ANIMACIONES E INICIALIZACIÓN
+    // =========================================================
+    function initScrollReveal() {
+      const elements = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    function initAnnouncements() {
+      const el = document.getElementById("announcementText");
+      if (!el) return;
+      setInterval(() => {
+        el.style.opacity = "0";
+        setTimeout(() => {
+          announcementIndex = (announcementIndex + 1) % ANNOUNCEMENTS.length;
+          el.textContent = ANNOUNCEMENTS[announcementIndex];
+          el.style.opacity = "1";
+        }, 300);
+      }, 4200);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          renderProducts();
+        });
+      }
+
+      const sortSelect = document.getElementById("sortSelect");
+      if (sortSelect) {
+        sortSelect.addEventListener("change", (e) => {
+          sortBy = e.target.value;
+          renderProducts();
+        });
+      }
+
+      const quickViewModal = document.getElementById("quickViewModal");
+      if (quickViewModal) {
+        quickViewModal.addEventListener("click", (e) => {
+          if (e.target === quickViewModal) closeQuickView();
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeQuickView();
+          toggleCartDrawer(false);
+        }
+      });
+
+      renderCategoryPills();
+      renderProducts();
+      renderCart();
+      initScrollReveal();
+      initAnnouncements();
+    });
+  </script>
+</body>
+</html>
